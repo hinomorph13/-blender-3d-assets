@@ -82,7 +82,8 @@ def create_advanced_alien():
     nodes = skin_mat.node_tree.nodes
     bsdf = nodes.new('ShaderNodeBsdfPrincipled')
     bsdf.inputs['Base Color'].default_value = (0.2, 0.3, 0.25, 1)
-    nodes.new('ShaderNodeOutputMaterial').inputs['Surface'].links.new(bsdf.outputs['BSDF'])
+    mat_node = nodes.new('ShaderNodeOutputMaterial')
+    mat.node_tree.links.new(bsdf.outputs['BSDF'], mat_node.inputs['Surface'])
     
     head.data.materials.append(skin_mat)
 
