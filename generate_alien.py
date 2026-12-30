@@ -80,14 +80,9 @@ def create_advanced_alien():
     skin_mat = bpy.data.materials.new(name="SkinMat")
     skin_mat.use_nodes = True
     nodes = skin_mat.node_tree.nodes
-    bsdf = nodes.get("Principled BSDF")
-    noise = nodes.new('ShaderNodeTexNoise')
-    bump = nodes.new('ShaderNodeBump')
-    bump.inputs['Strength'].default_value = 0.2
-    
-    nodes.links.new(noise.outputs['Fac'], bump.inputs['Height'])
-    nodes.links.new(bump.outputs['Normal'], bsdf.inputs['Normal'])
+    bsdf = nodes.new('ShaderNodeBsdfPrincipled')
     bsdf.inputs['Base Color'].default_value = (0.2, 0.3, 0.25, 1)
+    nodes.new('ShaderNodeOutputMaterial').inputs['Surface'].links.new(bsdf.outputs['BSDF'])
     
     head.data.materials.append(skin_mat)
 
