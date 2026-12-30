@@ -80,7 +80,7 @@ def create_alien():
 
     # 6. Рендер и экспорт
     scene = bpy.context.scene
-    scene.render.engine = 'BLENDER_EEVEE_NEXT'
+    scene.render.engine = 'BLENDER_EEVEE'
     scene.render.image_settings.file_format = 'PNG'
     scene.render.resolution_x = 1024
     scene.render.resolution_y = 1024
