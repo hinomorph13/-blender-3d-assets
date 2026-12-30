@@ -85,14 +85,22 @@ def create_alien():
     scene.render.resolution_x = 1024
     scene.render.resolution_y = 1024
     
-    output_dir = "D:\\-blender-3d-assets"
+    # ИСПОЛЬЗУЕМ АБСОЛЮТНЫЕ ПУТИ
+    output_dir = "D:/-blender-3d-assets"
     
     # Рендер
-    scene.render.filepath = os.path.join(output_dir, "renders", "alien_preview.png")
+    file_path = os.path.join(output_dir, "renders", "alien_preview.png")
+    scene.render.filepath = file_path
     bpy.ops.render.render(write_still=True)
+    print(f"Render saved to: {file_path}")
     
     # Экспорт
-    bpy.ops.wm.save_as_mainfile(filepath=os.path.join(output_dir, "models", "alien.blend"))
-    bpy.ops.export_scene.gltf(filepath=os.path.join(output_dir, "models", "alien.glb"))
+    blend_path = os.path.join(output_dir, "models", "alien.blend")
+    bpy.ops.wm.save_as_mainfile(filepath=blend_path)
+    print(f"Blend saved to: {blend_path}")
+    
+    gltf_path = os.path.join(output_dir, "models", "alien.glb")
+    bpy.ops.export_scene.gltf(filepath=gltf_path)
+    print(f"GLB saved to: {gltf_path}")
 
 create_alien()
