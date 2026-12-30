@@ -59,7 +59,8 @@ def create_advanced_alien():
     bsdf.inputs['Base Color'].default_value = (0.2, 0.2, 0.2, 1)
     bsdf.inputs['Metallic'].default_value = 0.85
     bsdf.inputs['Roughness'].default_value = 0.25
-    nodes.new('ShaderNodeOutputMaterial').inputs['Surface'].links.new(bsdf.outputs['BSDF'], nodes.new('ShaderNodeOutputMaterial').inputs['Surface'])
+    out = nodes.new('ShaderNodeOutputMaterial')
+    mat_suit.node_tree.links.new(bsdf.outputs['BSDF'], out.inputs['Surface'])
     collar.data.materials.append(mat_suit)
 
     # 4. Кожа
